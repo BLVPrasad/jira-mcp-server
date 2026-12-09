@@ -1,0 +1,8 @@
+Ticket Key,Type,Summary,Status,Parent,Assignee,Priority,Created,Updated
+KAN-1,Task,Task 1,In Progress,,Unassigned,,2026-12-08,2026-12-09
+KAN-2,Story,Task 2,In Review,,Unassigned,,2026-12-08,2026-12-09
+KAN-3,Subtask,Subtask 2.1,To Do,,Unassigned,,2026-12-08,2026-12-08
+KAN-4,Task,[TEST] MCP server check,Done,,Unassigned,Medium,2026-12-08,2026-12-08
+KAN-5,Task,[TEST] MCP server check - updated,Done,,Unassigned,Medium,2026-12-08,2026-12-08
+KAN-6,Task,Connect Jira via AI using MCP,Done,,Unassigned,Medium,2026-12-09,2026-12-09
+KAN-7,Story,[DEMO] Sample story created via MCP,To Do,,Unassigned,Medium,2026-12-09,2026-12-09

@@ -1,0 +1,59 @@
+{
+  "total_tokens": 8655,
+  "model_context": 200000,
+  "remaining_context": 191345,
+  "usage_percent": 4.3275,
+  "categories": {
+    "configs": 531,
+    "python": 5354,
+    "markdown_docs": 2760,
+    "other": 10
+  },
+  "largest_files": [
+    {
+      "path": "README.md",
+      "tokens": 2760,
+      "category": "markdown_docs"
+    },
+    {
+      "path": "token_audit.py",
+      "tokens": 2363,
+      "category": "python"
+    },
+    {
+      "path": "server.py",
+      "tokens": 1491,
+      "category": "python"
+    },
+    {
+      "path": "report.py",
+      "tokens": 558,
+      "category": "python"
+    },
+    {
+      "path": "test_jira.py",
+      "tokens": 513,
+      "category": "python"
+    },
+    {
+      "path": "move_subtasks.py",
+      "tokens": 429,
+      "category": "python"
+    },
+    {
+      "path": ".env",
+      "tokens": 311,
+      "category": "configs"
+    },
+    {
+      "path": "token_audit_report.json",
+      "tokens": 220,
+      "category": "configs"
+    },
+    {
+      "path": "requirements.txt",
+      "tokens": 10,
+      "category": "other"
+    }
+  ]
+}

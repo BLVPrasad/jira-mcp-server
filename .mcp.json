@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jira": {
+      "type": "stdio",
+      "command": "D:/nessclaudetraining/Ness_ClaudeCertifiedArchitectFoundation(CCARF)/jira-mcp-server/venv/Scripts/python.exe",
+      "args": ["D:/nessclaudetraining/Ness_ClaudeCertifiedArchitectFoundation(CCARF)/jira-mcp-server/server.py"]
+    }
+  }
+}
