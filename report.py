@@ -12,9 +12,9 @@ PROJECT = os.getenv("JIRA_PROJECT_KEY", "").strip()
 auth = (EMAIL, TOKEN)
 headers = {"Accept": "application/json", "Content-Type": "application/json"}
 
-# Fetch parent ticket KAN-462 with subtasks
+# Fetch parent ticket KAN-7 with subtasks
 r = requests.get(
-    f"{JIRA_BASE}/rest/api/3/issue/KAN-462",
+    f"{JIRA_BASE}/rest/api/3/issue/KAN-7",
     params={"fields": "summary,status,issuetype,subtasks,created,assignee,priority"},
     auth=auth, headers=headers
 )
@@ -23,9 +23,9 @@ issue = r.json()
 fields = issue["fields"]
 
 print("=" * 60)
-print("JIRA TICKET REPORT")
+print("JIRA TICKET REPORT") 
 print("=" * 60)
-print(f"Parent Ticket : KAN-462")
+print(f"Parent Ticket : KAN-7")
 print(f"Summary       : {fields['summary']}")
 print(f"Type          : {fields['issuetype']['name']}")
 print(f"Status        : {fields['status']['name']}")

@@ -20,7 +20,7 @@ url = f'{JIRA_BASE}/rest/api/3/issue'
 payload = {
     'fields': {
         'project': {'key': PROJECT},
-        'summary': 'Kiran 25 Sep Product',
+        'summary': 'Prasad Dec26 Product',
         'description': {
             'type': 'doc',
             'version': 1,

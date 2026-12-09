@@ -11,27 +11,29 @@ TOKEN = os.getenv("JIRA_API_TOKEN", "").strip()
 auth = (EMAIL, TOKEN)
 headers = {"Accept": "application/json", "Content-Type": "application/json"}
 
-subtasks = ["KAN-463","KAN-464","KAN-465","KAN-466","KAN-467",
-            "KAN-468","KAN-469","KAN-470","KAN-471","KAN-472"]
+TARGET = "In Progress"   # status to move all issues to
+
+subtasks = ["KAN-1","KAN-2","KAN-3","KAN-4","KAN-5",
+            "KAN-6","KAN-7","KAN-8","KAN-9"]
 
 # Get available transitions from first subtask
-r = requests.get(f"{JIRA_BASE}/rest/api/3/issue/KAN-463/transitions", auth=auth, headers=headers)
+r = requests.get(f"{JIRA_BASE}/rest/api/3/issue/{subtasks[0]}/transitions", auth=auth, headers=headers)
 transitions = r.json().get("transitions", [])
 
 print("Available transitions:")
 for t in transitions:
     print(f"  ID={t['id']}  Name={t['name']}")
 
-# Find In Progress transition
+# Find the TARGET transition
 transition_id = None
 for t in transitions:
-    if "progress" in t["name"].lower():
+    if t["name"].lower() == TARGET.lower():
         transition_id = t["id"]
         print(f"\nUsing transition: {t['name']} (ID={transition_id})")
         break
 
 if not transition_id:
-    print("ERROR: Could not find In Progress transition")
+    print(f"ERROR: Could not find {TARGET} transition")
     exit(1)
 
 print()
@@ -43,9 +45,9 @@ for key in subtasks:
         json=payload, auth=auth, headers=headers
     )
     if r.status_code == 204:
-        print(f"[OK] {key} -> In Progress")
+        print(f"[OK] {key} -> {TARGET}")
         success += 1
     else:
         print(f"[FAIL] {key}: {r.status_code} - {r.text[:200]}")
 
-print(f"\nMoved {success}/10 subtasks to In Progress")
+print(f"\nMoved {success}/{len(subtasks)} issues to {TARGET}")
